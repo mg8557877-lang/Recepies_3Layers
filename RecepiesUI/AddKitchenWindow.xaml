@@ -1,0 +1,13 @@
+﻿<Window x:Class="RecepiesUI.AddKitchenWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="הוספת מטבח חדש" Height="220" Width="400" FlowDirection="RightToLeft" WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="20">
+        <TextBlock Text="הוספת מטבח חדש" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <TextBlock Text="שם המטבח:" Margin="0,0,0,5"/>
+        <TextBox x:Name="txtKitchenName" Height="30" Padding="5" Margin="0,0,0,20"/>
+
+        <Button Content="שמור" Height="35" Width="120" HorizontalAlignment="Right" Click="BtnSave_Click"/>
+    </StackPanel>
+</Window>

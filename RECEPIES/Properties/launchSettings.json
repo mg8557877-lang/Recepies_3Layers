@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "RECEPIES": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
