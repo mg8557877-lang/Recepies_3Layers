@@ -5,7 +5,7 @@ namespace DALRecepies
 {
     public class KitchenDAL
     {
-        public List<Kitchen> GetAll()
+        public List<Entities.Kitchen> GetAll()
         {
             using (var context = new RecipesContext())
             {
@@ -13,7 +13,7 @@ namespace DALRecepies
             }
         }
 
-        public void AddNew(Kitchen kitchen)
+        public void AddNew(Entities.Kitchen kitchen)
         {
             using (var context = new RecipesContext())
             {

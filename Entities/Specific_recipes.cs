@@ -5,16 +5,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DALRecepies
+namespace Entities
+
 {
-    public class Kitchen
+    public class Specific_recipes
     {
-      
-        public int Id { get; set; } 
+
+        public int Id { get; set; }
+        public int MenuId { get; set; }
+        public virtual Menu ParentMenu { get; set; }
         public string Name { get; set; }
-        
-        public ICollection<Menu> Menus { get; set; }
-        
     }
 }
-    

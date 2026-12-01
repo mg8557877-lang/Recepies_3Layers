@@ -1,6 +1,8 @@
-﻿using DALRecepies;
+﻿using Entities;
+using DALRecepies;
 using System;
 using System.Collections.Generic;
+
 
 namespace BLLRecepies
 {

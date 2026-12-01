@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DALRecepies
+namespace Entities
 
 {
     public class Menu

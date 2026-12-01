@@ -1,6 +1,5 @@
 ﻿using BLLRecepies;
 using System.Windows;
-
 using DALRecepies;
 namespace RecepiesUI
 {

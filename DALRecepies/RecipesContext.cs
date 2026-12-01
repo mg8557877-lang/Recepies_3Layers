@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
+using Entities;
 
 namespace DALRecepies
 {
@@ -63,7 +63,7 @@ namespace DALRecepies
                 }
             );
 
-            modelBuilder.Entity<Specific_recipes>().HasData(
+            modelBuilder.Entity<        Specific_recipes>().HasData(
                 new Specific_recipes { Id = 100, Name = "עוגת שמרים שוקולד", MenuId = 100 },
                 new Specific_recipes { Id = 101, Name = "עוגיות שוקולד צ'יפס פרווה", MenuId = 100 },
                 new Specific_recipes { Id = 102, Name = "לזניה גבינות", MenuId = 101 }

@@ -2,7 +2,7 @@
 using DALRecepies;
 using System;
 using System.Windows;
-
+using Entities;
 namespace RecepiesUI
 {
     public partial class AddKitchenWindow : Window
@@ -13,7 +13,6 @@ namespace RecepiesUI
         {
             InitializeComponent();
         }
-
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
             try
