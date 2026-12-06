@@ -1,8 +1,8 @@
-﻿global using BLLRecepies;
-using Microsoft.AspNetCore.Mvc;
+﻿using BLLRecepies;
 using Entities;
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
 
 namespace API.Controllers
 {
@@ -10,37 +10,75 @@ namespace API.Controllers
     [ApiController]
     public class KitchenController : ControllerBase
     {
-     
+        private readonly KitchenBL _bl = new KitchenBL();
 
-        // GET api/<KitchenController>/5
+        // GET: api/Kitchen
+        [HttpGet]
+        public ActionResult<List<Kitchen>> GetAll()
+        {
+            return Ok(_bl.GetAll());
+        }
+
+        // GET: api/Kitchen/5
         [HttpGet("{id}")]
-        public string Get(int id)
+        public ActionResult<Kitchen> GetById(int id)
         {
-            return "value";
+            var kitchen = _bl.GetById(id);
+            if (kitchen == null)
+            {
+                return NotFound($"לא נמצא מטבח עם מזהה {id}");
+            }
+
+            return Ok(kitchen);
         }
 
-        public List<Kitchen> GetKitchen() { 
-        KitchenBL bl=new KitchenBL();
-            return  bl.GetAll();
-          
-        }
-
-        // POST api/<KitchenController>
+        // POST: api/Kitchen
         [HttpPost]
-        public void Post([FromBody] string value)
+        public ActionResult<Kitchen> CreateNew([FromBody] Kitchen kitchen)
         {
+            try
+            {
+                _bl.AddNew(kitchen);
+                return Ok(kitchen);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
-        // PUT api/<KitchenController>/5
+        // PUT: api/Kitchen/5
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        public IActionResult Update(int id, [FromBody] Kitchen kitchen)
         {
+            try
+            {
+                kitchen.Id = id;
+                bool updated = _bl.Update(kitchen);
+                if (!updated)
+                {
+                    return NotFound($"לא נמצא מטבח עם מזהה {id}");
+                }
+
+                return Ok(kitchen);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
-        // DELETE api/<KitchenController>/5
+        // DELETE: api/Kitchen/5
         [HttpDelete("{id}")]
-        public void Delete(int id)
+        public IActionResult Delete(int id)
         {
+            bool deleted = _bl.Delete(id);
+            if (!deleted)
+            {
+                return NotFound($"לא נמצא מטבח עם מזהה {id}");
+            }
+
+            return Ok($"מטבח {id} נמחק בהצלחה");
         }
     }
 }
