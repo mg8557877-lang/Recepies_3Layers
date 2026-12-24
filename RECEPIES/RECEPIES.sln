@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Entities", "..\Entities\Ent
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "API", "..\API\API.csproj", "{FDC08A01-1763-4469-A0B9-07C624941D3C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL_API", "..\DAL_API\DAL_API.csproj", "{7939B496-A0F7-45CD-88A9-4963F3D0F130}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +47,10 @@ Global
 		{FDC08A01-1763-4469-A0B9-07C624941D3C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FDC08A01-1763-4469-A0B9-07C624941D3C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FDC08A01-1763-4469-A0B9-07C624941D3C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7939B496-A0F7-45CD-88A9-4963F3D0F130}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7939B496-A0F7-45CD-88A9-4963F3D0F130}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7939B496-A0F7-45CD-88A9-4963F3D0F130}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7939B496-A0F7-45CD-88A9-4963F3D0F130}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,12 +1,13 @@
-﻿using Entities;
+﻿using DAL_API;
+using Entities;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace DALRecepies
 {
-    public class KitchenDAL
+    public class KitchenDAL : IRecepies
     {
-        public List<Kitchen> GetAll()
+  public List<Kitchen> GetAll()
         {
             using (var context = new RecipesContext())
             {

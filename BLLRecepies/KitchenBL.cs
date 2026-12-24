@@ -1,30 +1,26 @@
-﻿using DALRecepies;
+﻿using DAL_API;
 using Entities;
 using System;
 using System.Collections.Generic;
 
 namespace BLLRecepies
 {
-    public class KitchenBL
+    public class KitchenBL : IKitchenBL
     {
-        private readonly KitchenDAL _dal = new KitchenDAL();
+        private readonly IRecepies _dal;
 
-        public List<Kitchen> GetAll()
+        public KitchenBL(IRecepies dal)
         {
-            return _dal.GetAll();
+            _dal = dal;
         }
 
-        public Kitchen? GetById(int id)
-        {
-            return _dal.GetById(id);
-        }
+        public List<Kitchen> GetAll() => _dal.GetAll();
+        public Kitchen? GetById(int id) => _dal.GetById(id);
 
         public void AddNew(Kitchen kitchen)
         {
             if (string.IsNullOrWhiteSpace(kitchen.Name))
-            {
                 throw new Exception("חובה להזין שם מטבח");
-            }
 
             _dal.AddNew(kitchen);
         }
@@ -32,16 +28,11 @@ namespace BLLRecepies
         public bool Update(Kitchen kitchen)
         {
             if (string.IsNullOrWhiteSpace(kitchen.Name))
-            {
                 throw new Exception("חובה להזין שם מטבח");
-            }
 
             return _dal.Update(kitchen);
         }
 
-        public bool Delete(int id)
-        {
-            return _dal.Delete(id);
-        }
+        public bool Delete(int id) => _dal.Delete(id);
     }
 }

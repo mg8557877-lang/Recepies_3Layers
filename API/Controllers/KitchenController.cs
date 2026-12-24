@@ -10,20 +10,24 @@ namespace API.Controllers
     [ApiController]
     public class KitchenController : ControllerBase
     {
-        private readonly KitchenBL _bl = new KitchenBL();
+        private readonly IKitchenBL _kitchenBL;
 
-        // GET: api/Kitchen
+        public KitchenController(IKitchenBL kitchenBL)
+        {
+            _kitchenBL = kitchenBL;
+        }
+
         [HttpGet]
         public ActionResult<List<Kitchen>> GetAll()
         {
-            return Ok(_bl.GetAll());
+            return Ok(_kitchenBL.GetAll());
         }
 
         // GET: api/Kitchen/5
         [HttpGet("{id}")]
         public ActionResult<Kitchen> GetById(int id)
         {
-            var kitchen = _bl.GetById(id);
+            var kitchen = _kitchenBL.GetById(id);
             if (kitchen == null)
             {
                 return NotFound($"לא נמצא מטבח עם מזהה {id}");
@@ -38,7 +42,7 @@ namespace API.Controllers
         {
             try
             {
-                _bl.AddNew(kitchen);
+                _kitchenBL.AddNew(kitchen);
                 return Ok(kitchen);
             }
             catch (Exception ex)
@@ -54,7 +58,7 @@ namespace API.Controllers
             try
             {
                 kitchen.Id = id;
-                bool updated = _bl.Update(kitchen);
+                bool updated = _kitchenBL.Update(kitchen);
                 if (!updated)
                 {
                     return NotFound($"לא נמצא מטבח עם מזהה {id}");
@@ -72,7 +76,7 @@ namespace API.Controllers
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {
-            bool deleted = _bl.Delete(id);
+            bool deleted = _kitchenBL.Delete(id);
             if (!deleted)
             {
                 return NotFound($"לא נמצא מטבח עם מזהה {id}");

@@ -14,6 +14,13 @@ namespace DALRecepies
         public DbSet<Menu> Menus { get; set; }
         public DbSet<Specific_recipes> SpecificRecipes { get; set; }
 
+        public RecipesContext()
+        {
+        }
+
+        public RecipesContext(DbContextOptions<RecipesContext> options) : base(options)
+        {
+        }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
 
